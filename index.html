@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-pQYRYvzbXr+A1g6vU+zoRQXGVZJcMWge47l9WlnRGS8=' blob:; style-src 'unsafe-inline'; img-src https: data: blob:; font-src data:; connect-src 'self' https://www.gamemeca.com https://www.gamedeveloper.com https://itch.io https://api.github.com https://dev.to https://bevy.org https://www.redblobgames.com; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='4' fill='%23f04d2b'/%3E%3Cpath d='M7 9h18v4H7zm0 7h22v4H7zm0 7h13v4H7z' fill='%23161917'/%3E%3C/svg%3E">
+<title>GameShelf</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#171817;background:#f7f6f2}
+[hidden]{display:none!important}
+#gate{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;font:15px/1.55 "Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+#gate *{font-family:inherit}
+#gate header{padding:24px clamp(20px,4vw,72px);display:flex;align-items:center;gap:9px}
+#gate header b{font-family:Arial,sans-serif;font-size:24px;font-weight:800;letter-spacing:-1.2px}
+#gate header span{margin-left:auto;display:flex;gap:7px;align-items:center;color:#595c56;font-size:13px}
+#gate main{width:min(360px,100% - 44px);margin:auto;padding:20px 0 85px}
+#gate .books{display:block;margin:0 auto 24px;width:135px;height:auto}
+#gate h1{font-size:28px;line-height:1.25;letter-spacing:-1.4px;margin:0 0 10px;text-align:center}
+#gate p{color:#61625e;font-size:14px;margin:8px 0 24px;text-align:center}
+#gate input,#gate button{font:inherit;color:inherit;border-radius:5px}
+#gate :focus-visible{outline:2px solid #ce4823;outline-offset:3px}
+#gate #pin{width:100%;height:65px;font-family:monospace;font-size:26px;letter-spacing:1.05em;text-align:center;padding:0 0 0 1.05em;background:#fff;border:1px solid #bfc0b9;outline-offset:1px}
+#gate #pin::placeholder{color:#aaa9a4}
+#gate button{display:block;background:#1e201e;color:white;cursor:pointer;border:0;width:100%;height:50px;font-size:16px;font-weight:650;margin-top:12px}
+#gate button:hover{background:#363835}
+#gate button[disabled]{cursor:wait;opacity:.6}
+#gate details{font-size:14px;border-top:1px solid #d9d8d3;padding-top:13px;color:#686965}
+#gate details p{font-size:13px;text-align:left;margin:8px 0 12px}
+#gate summary {cursor:pointer;color:#41413f}
+#gate details input[type=password]{font-size:16px;width:100%;padding:12px;background:#fff;border:1px solid #bfc0b9}
+#gate label{display:flex;align-items:center;gap:8px;margin:17px 0;font-size:14px}
+#gate input[type=checkbox]{width:17px;height:17px;accent-color:#232522;margin:0}
+#gate #note{color:#aa351a;font-size:14px;margin:12px 0;text-align:left;min-height:1.5em}
+#gate #loaded{color:#61625e;font-size:13px;margin:6px 0 0}
+#gate small{font-size:12px;color:#686a65}
+@media(max-height:720px){#gate header{padding-top:14px;padding-bottom:8px}#gate .books{width:92px;margin-bottom:12px}#gate main{padding:12px 0 24px}}
+</style>
+</head>
+<body>
+<div id="gate">
+<header>
+<svg width="28" height="29" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true"><path d="M1 4h20v5H1z" fill="#ea4c29"/><path d="M1 13h28v5H1zm0 9h17v5H1z"/></svg>
+<b>GameShelf</b>
+<span><svg width="14" height="15" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="8" width="12" height="9" rx="1"/><path d="M4 8V5a4 4 0 018 0v3m-4 3v3"/></svg>개인 서재</span>
+</header>
+<main>
+<svg class="books" viewBox="0 0 160 119" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <g stroke="#191b19" stroke-width="2.6" stroke-linejoin="round">
+ <path d="m14 88 70 26 64-26-69-25z" stroke="none" fill="#d9d8d2"/>
+ <path d="m16 69 74-27 51 23v20l-73 27-52-23z" fill="#171916"/>
+ <path d="m68 98 71-27v11l-71 26z" fill="#fcfcf5"/><path d="M78 99l56-21M21 77l39 17" stroke-width="1.2"/>
+ <path d="m12 53 74-27 51 23v18L64 94 12 71z" fill="#f6f5ed"/>
+ <path d="m12 53 52 23 73-27M64 76v18" fill="none"/>
+ <path d="m74 77 56-21M75 82l49-18" stroke-width="1.1"/>
+ <path d="m23 63 19 8v5l-19-8z" fill="#1b1c19"/>
+ <path d="m22 38 72-27 50 23v17L72 78 22 56z" fill="#f24e28"/>
+ <path d="m72 61 72-27v17L72 78z" fill="#fffef6"/>
+ <path d="m22 38 50 23M79 66l60-23M30 42v17M63 57v17" fill="none"/>
+ <path d="m93 60 13-5v20l-6-2-7 7Z" fill="#ec4b25" stroke-width="1.4"/>
+ </g>
+ <path d="M65 33l9-3 5 2 5-2-5-2 10-4 5 2 6-2 11 5-6 2 5 3-10 3-5-2-5 2 5 2-9 4Z" fill="#1a1a18"/>
+</svg>
+<h1>서재 열기</h1>
+<p id="instruction">네 자리 비밀번호를 입력하세요.</p>
+<form id="access" autocomplete="off">
+<input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="····" autocomplete="off" aria-label="네 자리 비밀번호" aria-describedby="note" required>
+<div id="rememberRow" hidden><label><input type="checkbox" id="remember">이 브라우저에 기기 등록 <small>개인 기기에서만</small></label></div>
+<button id="enter" type="submit" disabled>열기</button>
+<div id="note" role="alert" aria-live="polite"></div>
+<details id="device"><summary>기기 등록 키 입력</summary>
+ <p>새 기기에서는 개인 시작 파일의 링크나 QR을 사용하세요. 아래에 기기 등록 키를 직접 붙여 넣어도 됩니다.</p>
+ <input id="deviceCode" autocomplete="off" type="password" placeholder="기기 등록 키" aria-label="기기 등록 키" maxlength="300" spellcheck="false">
+ <div id="loaded" role="status"></div>
+</details>
+</form>
+<noscript>이 서재를 열려면 브라우저에서 JavaScript를 허용하세요.</noscript>
+</main>
+</div>
+<div id="desk" hidden></div>
+<script>(async()=>{
+'use strict';
+const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder(), bookName='d77e9879549da81fd88d.bin';
+const error=msg=>$('note').textContent=msg;
+const seedPart=s=>String(s||'').trim().split('enroll=').pop().split('&')[0];
+let offered=location.hash.startsWith('#enroll=')?seedPart(location.hash):'';
+function clearFragment(){
+ try{history.replaceState(null,'',location.href.split('#')[0])}catch{location.hash=''}
+}
+if(offered)clearFragment();
+if(!window.crypto?.subtle||!window.DecompressionStream){
+ error('최신 Chrome, Edge, Safari 또는 Firefox에서 파일이나 HTTPS 주소를 여세요.');return;
+}
+const random=(n)=>crypto.getRandomValues(new Uint8Array(n));
+const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const readDevice=s=>/^[a-zA-Z0-9_-]{43}$/.test(s)?decode(s.replaceAll('-','+').replaceAll('_','/')+'='):null;
+let db, device, pending=false;
+async function database(){
+ if(!window.indexedDB)return null;
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('gameshelf-room-v2',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('vault');
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=req.onblocked=()=>reject(new Error('database'));
+ });
+}
+function storage(name,op='get',value){
+ return new Promise((resolve,reject)=>{
+  if(!db)return reject(new Error('storage'));
+  const tx=db.transaction('vault',op==='get'?'readonly':'readwrite'),st=tx.objectStore('vault');
+  const r=op==='put'?st.put(value,name):st[op](name);
+  tx.oncomplete=()=>resolve(r.result);tx.onerror=tx.onabort=()=>reject(new Error('storage'));
+ });
+}
+async function readPack(id){
+ const hidden=$('g-'+id);
+ if(hidden)return decode(hidden.textContent);
+ const address=id==='library'?bookName:'media/'+id+'.bin';
+ if(!address)throw Error('file');
+ const r=await fetch(address,{credentials:'omit',referrerPolicy:'no-referrer'});
+ if(!r.ok)throw Error('file');
+ return new Uint8Array(await r.arrayBuffer());
+}
+async function derive(personal,pin,salt){
+ const secret=await crypto.subtle.sign('HMAC',personal,enc.encode('gameshelf-v2-open:'+pin));
+ const mat=await crypto.subtle.importKey('raw',secret,'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:700000,hash:'SHA-256'},mat,{name:'AES-GCM',length:256},false,['decrypt','encrypt']);
+}
+function lock(){
+ document.documentElement.style.visibility='hidden';
+ clearFragment();
+ location.reload();
+}
+async function enter(personal,pin,remember,newDevice){
+ let data;
+ try{data=await readPack('library')}catch{throw Error('파일을 읽지 못했습니다. 연결을 확인하고 페이지를 새로 열어 주세요.')}
+ if(dec.decode(data.subarray(0,4))!=='GS02')throw Error('자료 파일을 확인한 뒤 새로고침하세요.');
+ const key=await derive(personal,pin,data.slice(4,20));
+ async function open(bytes,aad){
+  return await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:enc.encode(aad)},key,bytes.subarray(12));
+ }
+ async function unpack(buf){
+  const stream=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).text();
+ }
+ let plain;
+ try{plain=await open(data.subarray(20),'library:2')}
+ catch{throw Error('비밀번호와 기기 등록 키를 확인하세요.')}
+ if(remember&&newDevice&&db){
+  try{await storage('device','put',personal)}catch{db=null}
+ }
+ $('pin').value='';$('deviceCode').value='';offered='';
+ const book=JSON.parse(await unpack(plain));
+ const media=book.media;
+ async function seal(name,value){
+  const iv=random(12), bytes=enc.encode(JSON.stringify(value));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode('private:'+name)},key,bytes));
+  const out=new Uint8Array(12+ct.length);out.set(iv);out.set(ct,12);
+  return out;
+ }
+ const vault={
+  offline:!bookName,lock,persistent:!!db,
+  forget:async()=>{if(db)await storage('device','delete');lock()},
+  bundled:name=>!!media[name],
+  asset:async name=>{
+   const id=media[name];
+   if(!id)throw Error('media');
+   return unpack(await open(await readPack(id),'media:'+id));
+  },
+  sealProfile:value=>seal('backup:2',value),
+  unsealProfile:async block=>JSON.parse(dec.decode(await open(block,'private:backup:2'))),
+  save:async(name,value)=>storage(name,'put',await seal(name,value)),
+  load:async name=>{
+   if(!db)return null;
+   const block=await storage(name);
+   return block?JSON.parse(dec.decode(await open(block,'private:'+name))):null;
+  }
+ };
+ const style=document.createElement('style');style.textContent=book.style;document.head.append(style);
+ $('desk').innerHTML=book.html;
+ const script=document.createElement('script');
+ const url=URL.createObjectURL(new Blob([book.script],{type:'text/javascript'}));
+ try{
+  await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject;script.src=url;document.head.append(script)});
+ }finally{URL.revokeObjectURL(url);script.remove()}
+ const run=window.startGameShelf;delete window.startGameShelf;
+ delete book.html;delete book.style;delete book.script;delete book.media;
+ window.addEventListener('pagehide',()=>{document.documentElement.style.visibility='hidden'});
+ window.addEventListener('pageshow',e=>{if(e.persisted)lock()});
+ $('gate').hidden=true;$('desk').hidden=false;
+ try{await run(book,Object.freeze(vault));$('gate').remove()}
+ catch(e){$('gate').hidden=false;$('desk').hidden=true;console.error('GameShelf',e.name);throw Error('화면을 열 수 없습니다. 새로고침 후 다시 시도하세요.')}
+}
+const deviceField=$('deviceCode');
+let initialKey=readDevice(offered);offered='';
+try{db=await database();if(db)device=await storage('device')}catch{db=null}
+function promptState(){
+ const fresh=!!initialKey||!!deviceField.value.trim();
+ const ready=fresh||!!device;
+ $('instruction').textContent=ready?'네 자리 비밀번호를 입력하세요.':'처음이라면 개인 시작 파일에서 접속하세요.';
+ $('rememberRow').hidden=!fresh||!db;
+ $('device').querySelector('summary').textContent=ready?'다른 등록 키로 열기':'기기 등록 키 입력';
+ $('loaded').textContent=db?'':'이 브라우저는 기기를 기억할 수 없습니다.';
+}
+if(!bookName&&document.readyState==='loading'){
+ $('instruction').textContent='오프라인 자료를 준비하고 있습니다.';
+ await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+}
+window.addEventListener('hashchange',()=>{
+ if(!location.hash.startsWith('#enroll='))return;
+ if(!$('gate')){clearFragment();return}
+ initialKey=readDevice(seedPart(location.hash));
+ clearFragment();deviceField.value='';$('pin').value='';error('');
+ $('remember').checked=!!initialKey;promptState();$('pin').focus();
+});
+$('remember').checked=!!initialKey;
+deviceField.oninput=promptState;promptState();
+if(initialKey||device)$('pin').focus();
+$('enter').disabled=false;
+$('access').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(pending)return;
+ error('');
+ const typed=deviceField.value.trim(),candidate=typed?readDevice(seedPart(typed)):initialKey;
+ if(typed&&!candidate||!candidate&&!device){$('device').open=true;error('기기 등록 키가 필요합니다. 개인 시작 파일을 확인하세요.');return}
+ const button=$('enter'),pin=$('pin').value;
+ if(!/^\d{4}$/.test(pin)){error('네 자리 숫자를 입력하세요.');return}
+ pending=true;button.disabled=true;button.textContent='열고 있습니다…';
+ try{
+  const personal=candidate?await crypto.subtle.importKey('raw',candidate,{name:'HMAC',hash:'SHA-256'},false,['sign']):device;
+  await enter(personal,pin,$('remember').checked,!!candidate);
+  initialKey=null;device=null;
+ }catch(ex){
+  error(ex instanceof Error&&/^[가-힣]/.test(ex.message)?ex.message:'서재를 열지 못했습니다. 파일과 연결을 확인하세요.');
+  $('pin').value='';$('pin').focus();
+ }finally{pending=false;button.disabled=false;button.textContent='열기'}
+});
+})();
+</script>
+</body></html>
