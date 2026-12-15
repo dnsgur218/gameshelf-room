@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-kjHZ//km5gD6XEgNTF+hbiJr5FIQwaGZOX60aegH8v4=' blob:; style-src 'unsafe-inline'; img-src https: data: blob:; font-src data:; connect-src 'self' https://www.gamemeca.com https://www.gamedeveloper.com https://itch.io https://api.github.com https://dev.to https://bevy.org https://www.redblobgames.com; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-WJX0Qtis0QDvh3OUIrub7JRJZqFj+SA5ImsRDDFwC/8=' blob:; style-src 'unsafe-inline'; img-src https: data: blob:; font-src data:; connect-src 'self' https://www.gamemeca.com https://www.gamedeveloper.com https://itch.io https://api.github.com https://dev.to; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -83,7 +83,7 @@
 <div id="desk" hidden></div>
 <script>(async()=>{
 'use strict';
-const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder(), bookName='8a96b26b9220b8a5845a.bin';
+const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder(), bookName='7a1a552f75ecb31f50a0.bin';
 const error=msg=>$('note').textContent=msg;
 const seedPart=s=>String(s||'').trim().split('enroll=').pop().split('&')[0];
 let offered=location.hash.startsWith('#enroll=')?seedPart(location.hash):'';
