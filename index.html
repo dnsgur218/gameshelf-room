@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-0J7JgQsrrEXWzCL2ikK5U4RQHZwqm9Nua4DL//YigjU=' blob:; style-src 'unsafe-inline'; img-src https: data: blob:; font-src data:; connect-src 'self' https://www.gamemeca.com https://www.gamedeveloper.com https://itch.io https://api.github.com https://dev.to https://bevy.org https://www.redblobgames.com; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-lfE6WpdzF3DVlTFW3nsql9LsERcCZAkjZSihYisRTc0=' blob:; style-src 'unsafe-inline'; img-src https: data: blob:; font-src data:; connect-src 'self' https://www.gamemeca.com https://www.gamedeveloper.com https://itch.io https://api.github.com https://dev.to https://bevy.org https://www.redblobgames.com; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -83,7 +83,7 @@
 <div id="desk" hidden></div>
 <script>(async()=>{
 'use strict';
-const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder(), bookName='807d2ed4d0979e0aeb0d.bin';
+const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder(), bookName='ab3b0ed90ac28b7597c6.bin';
 const error=msg=>$('note').textContent=msg;
 const seedPart=s=>String(s||'').trim().split('enroll=').pop().split('&')[0];
 let offered=location.hash.startsWith('#enroll=')?seedPart(location.hash):'';
@@ -115,12 +115,30 @@ function storage(name,op='get',value){
   tx.oncomplete=()=>resolve(r.result);tx.onerror=tx.onabort=()=>reject(new Error('storage'));
  });
 }
+function storeIfCurrent(name,previous,value){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('vault','readwrite'),st=tx.objectStore('vault'),req=st.get(name);
+  let updated=false;
+  req.onsuccess=()=>{
+   const current=req.result;
+   const unchanged=!current&&!previous||current&&previous&&current.subarray(0,12).every((b,i)=>b===previous[i]);
+   if(unchanged){st.put(value,name);updated=true}
+  };
+  tx.oncomplete=()=>resolve(updated);tx.onerror=tx.onabort=()=>reject(Error('storage'));
+ });
+}
 async function readPack(id){
  const hidden=$('g-'+id);
  if(hidden)return decode(hidden.textContent);
  const address=id==='library'?bookName:'media/'+id+'.bin';
  if(!address)throw Error('file');
- const r=await fetch(address,{credentials:'omit',referrerPolicy:'no-referrer'});
+ const options={credentials:'omit',referrerPolicy:'no-referrer'};
+ let r=await fetch(address,options);
+ if(!r.ok&&id==='library'){
+  const latest=await fetch('./index.html',{...options,cache:'no-store'});
+  const match=(await latest.text()).match(/bookName='([a-f0-9]{20}\.bin)'/);
+  if(match&&match[1]!==address)r=await fetch(match[1],options);
+ }
  if(!r.ok)throw Error('file');
  return new Uint8Array(await r.arrayBuffer());
 }
@@ -172,7 +190,14 @@ async function enter(personal,pin,remember,newDevice){
   },
   sealProfile:value=>seal('backup:2',value),
   unsealProfile:async block=>JSON.parse(dec.decode(await open(block,'private:backup:2'))),
-  save:async(name,value)=>storage(name,'put',await seal(name,value)),
+  update:async(name,merge)=>{
+   for(let n=0;n<8;n++){
+    const old=await storage(name);
+    const next=merge(old?JSON.parse(dec.decode(await open(old,'private:'+name))):null);
+    if(await storeIfCurrent(name,old,await seal(name,next)))return next;
+   }
+   throw Error('storage');
+  },
   load:async name=>{
    if(!db)return null;
    const block=await storage(name);
